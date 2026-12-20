@@ -1,16 +1,22 @@
-# React + Vite
+# Malaria screening UI (prototype)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Vite frontend for a malaria screening flow: sign in, upload a blood-cell image, see a prediction with a confidence score and class probabilities, and keep a history of saved reports.
 
-Currently, two official plugins are available:
+**The prediction is simulated.** `src/pages/Analyze.jsx` produces the result with `Math.random()` after a short delay; no model or API is connected. This repository is the interface only, built as coursework. Nothing here is a diagnosis.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Run
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Structure
 
-## Expanding the ESLint configuration
+- `src/pages`: Home, Analyze, Reports, SignIn, About
+- `src/context`: auth (localStorage-backed) and the reports store
+- Protected routes for Analyze and Reports
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Stack
+
+React 19, Vite, React Router 7
